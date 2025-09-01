@@ -1,4 +1,4 @@
-import styled from "styled-components";
+import * as S from "./ProductCard.styles";
 
 export interface Produto {
   id: number;
@@ -23,70 +23,17 @@ export default function ProdutoCard({
   onRemover,
 }: Props) {
   return (
-    <Card>
-      <Imagem src={produto.photo} alt={produto.name} />
-      <Titulo>{produto.name}</Titulo>
-      <Preco>R$ {produto.price.toFixed(2)}</Preco>
-      <Controles>
-        <Botao onClick={onRemover} disabled={quantidade === 0}>
+    <S.Card $ativo={quantidade > 0}>
+      <S.Imagem src={produto.photo} alt={produto.name} />
+      <S.Titulo>{produto.name}</S.Titulo>
+      <S.Preco>R$ {produto.price.toFixed(2)}</S.Preco>
+      <S.Controles>
+        <S.Botao onClick={onRemover} disabled={quantidade === 0}>
           -
-        </Botao>
-        <NumeroItem>{quantidade}</NumeroItem>
-        <Botao onClick={onAdicionar}>+</Botao>
-      </Controles>
-    </Card>
+        </S.Botao>
+        <S.NumeroItem>{quantidade}</S.NumeroItem>
+        <S.Botao onClick={onAdicionar}>+</S.Botao>
+      </S.Controles>
+    </S.Card>
   );
 }
-
-const Card = styled.div`
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding: 16px;
-  border-radius: 12px;
-  background: #fff;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-`;
-
-const Imagem = styled.img`
-  width: 120px;
-  height: auto;
-  object-fit: contain;
-`;
-
-const Titulo = styled.h4`
-  margin: 8px 0 4px;
-  color: #000;
-`;
-
-const NumeroItem = styled.span`
-  color: #000;
-`;
-
-const Preco = styled.p`
-  font-weight: bold;
-  margin-bottom: 12px;
-  color: #383838;
-`;
-
-const Controles = styled.div`
-  display: flex;
-  gap: 12px;
-  align-items: center;
-`;
-
-const Botao = styled.button`
-  width: 32px;
-  height: 32px;
-  border: none;
-  border-radius: 50%;
-  background: #ffbc0d;
-  color: #000;
-  font-weight: bold;
-  cursor: pointer;
-
-  &:disabled {
-    background: #ccc;
-    cursor: not-allowed;
-  }
-`;

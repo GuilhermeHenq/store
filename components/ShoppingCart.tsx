@@ -1,4 +1,4 @@
-import styled from "styled-components";
+import * as S from "./ShoppingCart.styles";
 import { Produto } from "./ProductCard";
 
 interface Props {
@@ -12,56 +12,24 @@ export default function CarrinhoResumo({ itens }: Props) {
   );
 
   return (
-    <Carrinho>
-      <Title>Carrinho</Title>
+    <S.Carrinho $hasItems={itens.length > 0}>
+      <S.Title>Carrinho</S.Title>
       {itens.length === 0 ? (
-        <Span>Seu carrinho está vazio</Span>
+        <S.Span>Seu carrinho está vazio</S.Span>
       ) : (
         <>
-          <Lista>
+          <S.Lista>
             {itens.map((item) => (
               <li key={item.id}>
                 {item.name} x {item.quantidade} = R${" "}
                 {(item.price * item.quantidade).toFixed(2)}
               </li>
             ))}
-          </Lista>
-          <Total>Total: R$ {total.toFixed(2)}</Total>
+          </S.Lista>
+          <S.Total>Total: R$ {total.toFixed(2)}</S.Total>
         </>
       )}
-    </Carrinho>
+    </S.Carrinho>
   );
 }
 
-const Carrinho = styled.div`
-  flex: 1;
-  padding: 16px;
-  border-radius: 12px;
-  background: #f9f9f9;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-`;
-
-const Lista = styled.ul`
-  list-style: none;
-  padding: 0;
-  margin: 0;
-  color: #333333;
-`;
-
-const Total = styled.p`
-  font-weight: bold;
-  margin-top: 16px;
-  font-size: 1.2rem;
-  color: #343434;
-`;
-
-const Title = styled.h1`
-  font-weight: bold;
-  margin-top: 16px;
-  font-size: 1.2rem;
-  color: #000;
-`;
-const Span = styled.span`
-  margin-top: 8px;
-  color: #000;
-`;
